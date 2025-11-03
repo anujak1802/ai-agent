@@ -1,0 +1,58 @@
+# infra/k8s/deployment.yaml (api)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-eval-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: agent-eval-api
+  template:
+    metadata:
+      labels:
+        app: agent-eval-api
+    spec:
+      containers:
+        - name: api
+          image: myregistry/agent-eval-api:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: DATABASE_URL
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: openai-secret
+                  key: api_key
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1"
+              memory: "1Gi"
+---
+# Horizontal Pod Autoscaler (hpa.yaml)
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: agent-eval-api-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: agent-eval-api
+  minReplicas: 2
+  maxReplicas: 20
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 60

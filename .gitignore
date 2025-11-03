@@ -1,0 +1,173 @@
+# ==========================
+# PYTHON / FASTAPI / GENERAL
+# ==========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+.Python
+env/
+venv/
+ENV/
+.venv/
+pip-wheel-metadata/
+*.log
+logs/
+cache/
+*.sqlite3
+
+# ==========================
+# IDE / EDITOR / OS FILES
+# ==========================
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+*.orig
+*.rej
+
+# ==========================
+# ENVIRONMENT & CONFIG FILES
+# ==========================
+# keep example env but ignore actual secrets
+.env
+.env.*
+!.env.example
+
+# local config overrides
+config.local.yaml
+settings.local.json
+
+# ==========================
+# DATABASE / DATA / MIGRATIONS
+# ==========================
+# alembic cache and compiled migrations
+alembic.ini
+migrations/versions/*.pyc
+migrations/__pycache__/
+migrations/.pytest_cache/
+
+# local db volumes
+pgdata/
+data/
+*.db
+
+# ==========================
+# DOCKER / COMPOSE / K8S
+# ==========================
+# Docker artifacts
+*.pid
+*.seed
+*.tar
+*.img
+*.bak
+*.log
+.docker/
+docker-compose.override.yml
+docker-compose.local.yml
+infra/docker/tmp/
+infra/docker/.env
+
+# Kubernetes runtime artifacts (not manifests)
+*.kubeconfig
+.kube/
+tmp/k8s/
+*.yaml~
+*.yml~
+
+# ==========================
+# OPENAI / LLM / TELEMETRY
+# ==========================
+# Langfuse or telemetry local cache
+.langfuse/
+telemetry/
+traces/
+span_exports/
+# Uptrace local config / credentials
+uptrace.yml
+uptrace.local.yml
+# Evidently output reports
+reports/
+evidently_reports/
+*.html
+*.csv
+*.json
+
+# ==========================
+# TESTING / BENCHMARKING
+# ==========================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+benchmarks/output/
+benchmarks/results/
+*.ipynb_checkpoints
+notebooks/.ipynb_checkpoints/
+.profile_results/
+
+# ==========================
+# SECRETS / KEYS / CREDENTIALS
+# ==========================
+*.pem
+*.key
+*.crt
+*.p12
+*.der
+*.csr
+*.enc
+secret_*
+credentials.json
+auth_token.json
+service_account.json
+# API Keys and credentials examples
+openai_key.txt
+apikeys.txt
+aws_*.txt
+gcp_*.json
+
+# ==========================
+# MISCELLANEOUS
+# ==========================
+tmp/
+temp/
+__temp__/
+*.retry
+*.bak
+*.tmp
+*.old
+*.out
+*.err
+*.trace
+*.dump
+*.pid
+*.seed
+
+# ==========================
+# CACHE / LOGS
+# ==========================
+*.log
+*.out
+*.err
+logs/
+*.gz
+*.zip
+*.tar.gz
+.cache/
+.otel/
+.opentelemetry/
+.otlp/
+langfuse_cache/
